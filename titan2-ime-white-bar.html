@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titan 2 입력창 하단 흰 막대 없애기</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f5f5; --panel: #ffffff; --text: #1b1e20; --muted: #5b6368;
+    --line: #d5d9db; --accent: #1f5fbf; --code-bg: #1b1e20; --code-text: #f1f3f4;
+    --ok: #1d7044;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141617; --panel: #1d2022; --text: #e9ebec; --muted: #a0a8ad;
+      --line: #363b3e; --accent: #86b4f5; --code-bg: #0a0b0c; --code-text: #f1f3f4;
+      --ok: #6fcf9b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 12px; text-wrap: balance; }
+  h2 { font-size: 21px; line-height: 1.4; margin: 52px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  code { font-family: "JetBrains Mono", "D2Coding", Consolas, Menlo, monospace; font-size: .9em; overflow-wrap: anywhere; }
+
+  .cmd {
+    display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; padding: 12px 12px 12px 16px;
+    background: var(--code-bg); color: var(--code-text); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .cmd code { flex: 1; min-width: 0; font-size: 14px; line-height: 1.6; }
+  .cmd button {
+    flex: none; min-width: 64px; min-height: 36px; padding: 0 12px; font: inherit; font-size: 13px; cursor: pointer;
+    color: var(--code-text); background: transparent; border: 1px solid #6c757a; border-radius: 6px;
+  }
+  .cmd button:hover { background: #33393c; }
+  .cmd button:focus-visible { outline: 2px solid #86b4f5; outline-offset: 2px; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin: 18px 0 10px; }
+  figure { margin: 0; }
+  figure svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  figcaption b { display: block; color: var(--text); }
+  .now { color: var(--ok); }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps > li { position: relative; counter-increment: s; padding: 0 0 18px 42px; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 27px; height: 27px; line-height: 25px;
+    text-align: center; font-size: 14px; font-weight: 700; border: 1px solid var(--text); border-radius: 50%;
+  }
+  ol.steps p { margin-bottom: 8px; }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 11px 14px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: 14px; color: var(--muted); font-weight: 600; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  @media (max-width: 560px) {
+    main { padding-top: 32px; }
+    h1 { font-size: 25px; }
+    .shots { grid-template-columns: 1fr; }
+    th, td { padding-right: 10px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#606060"/><stop offset="1" stop-color="#343434"/></linearGradient>
+    <g id="indicator" font-family="sans-serif" font-weight="700" text-anchor="middle">
+      <rect x="0" y="1117" width="1076" height="83" fill="#191919"/>
+      <text x="248" y="1168" font-size="21" fill="#919191">SHIFT</text>
+      <text x="827" y="1168" font-size="21" fill="#919191">ALT</text>
+      <rect x="492" y="1135" width="92" height="47" rx="23.5" fill="url(#pill)" stroke="#8a8a8a" stroke-width="2"/>
+      <text x="538" y="1168" font-size="27" fill="#fff">한</text>
+    </g>
+    <g id="buttons" fill="none" stroke="#fff" stroke-width="4">
+      <path d="M82 1168l9 9 9-9"/>
+      <path d="M972 1167h28M972 1173h28" stroke-dasharray="4 4"/><path d="M978 1180h16"/>
+    </g>
+  </defs>
+</svg>
+
+<main>
+  <h1>Titan 2 입력창 하단 흰 막대 없애기</h1>
+  <p>글자를 입력할 때 화면 맨 아래에 뜨는 흰 막대는 제조사가 넣어둔 숨김 설정을 켜면 사라진다. 루팅은 필요 없고, PC에서 아래 명령을 한 번 실행하면 된다.</p>
+  <div class="cmd"><code>adb shell settings put system hide_ime_caption_bar 1</code><button type="button">복사</button></div>
+  <p class="meta">확인 환경: Unihertz Titan 2 (빌드 Titan 2 Elite_EEA_V02.00.06), Android 16, Gless 키보드 1.1.9, 제스처 내비게이션. 2026-12-07 확인.</p>
+
+  <h2>증상과 원인</h2>
+  <p>입력창을 누르면 하단 53px 높이에 흰 막대가 나타나, Gless 키보드의 <code>SHIFT / 한 / ALT</code> 표시줄을 덮는다.</p>
+  <p>이 막대는 Gless가 만든 것이 아니다. 제스처 내비게이션을 쓸 때 안드로이드가 키보드 창 위에 그리는 바이며, 왼쪽에 키보드 닫기(∨), 오른쪽에 키보드 전환 버튼이 들어 있다. 그래서 Gless의 표시줄을 꺼도 흰 막대는 그대로 남는다.</p>
+
+  <h2>설정별 화면 하단 모습</h2>
+  <div class="shots">
+    <figure>
+      <svg viewBox="0 1000 1076 200" role="img" aria-label="검은 표시줄의 아래쪽이 흰 막대에 덮인 모습">
+        <rect y="1000" width="1076" height="200" fill="#ededed"/><use href="#indicator"/>
+        <rect y="1147" width="1076" height="53" fill="#fff" opacity=".8"/><use href="#buttons"/>
+      </svg>
+      <figcaption><b>원래 상태</b>흰 막대 표시, Gless 표시줄 켬</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 1000 1076 200" role="img" aria-label="표시줄은 없고 흰 막대만 남은 모습">
+        <rect y="1000" width="1076" height="200" fill="#ededed"/><rect y="1147" width="1076" height="53" fill="#fff"/>
+      </svg>
+      <figcaption><b>Gless 표시줄만 끈 상태</b>흰 막대는 그대로 남음</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 1000 1076 200" role="img" aria-label="검은 표시줄이 온전히 보이는 모습">
+        <rect y="1000" width="1076" height="200" fill="#ededed"/><use href="#indicator"/>
+      </svg>
+      <figcaption><b class="now">흰 막대 숨김 (현재 적용)</b>Gless 표시줄이 온전히 보임</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 1000 1076 200" role="img" aria-label="하단에 아무 막대도 없는 모습">
+        <rect y="1000" width="1076" height="200" fill="#ededed"/>
+      </svg>
+      <figcaption><b>흰 막대 숨김 + Gless 표시줄 끔</b>하단 전체를 앱 화면으로 사용</figcaption>
+    </figure>
+  </div>
+  <p class="meta">실제 캡처 화면의 하단을 같은 좌표로 옮겨 그린 그림이다.</p>
+
+  <h2>설정 방법</h2>
+  <ol class="steps">
+    <li>
+      <h3>휴대폰에서 USB 디버깅 켜기</h3>
+      <p>설정의 휴대전화 정보에서 <b>빌드 번호</b>를 7번 누르면 개발자 옵션이 생긴다. 개발자 옵션에서 <b>USB 디버깅</b>을 켠다.</p>
+    </li>
+    <li>
+      <h3>PC에 adb 설치</h3>
+      <p>쓰는 운영체제에 맞는 명령 하나만 실행한다.</p>
+      <div class="scroll"><table>
+        <tr><th scope="row">Ubuntu</th><td><code>sudo apt install adb</code></td></tr>
+        <tr><th scope="row">macOS</th><td><code>brew install android-platform-tools</code></td></tr>
+        <tr><th scope="row">Windows</th><td><code>winget install Google.PlatformTools</code></td></tr>
+      </table></div>
+    </li>
+    <li>
+      <h3>연결 확인</h3>
+      <p>USB로 연결하고 휴대폰에 뜨는 디버깅 허용 창을 승인한다. 목록에 기기가 <code>device</code>로 나오면 정상이다.</p>
+      <div class="cmd"><code>adb devices</code><button type="button">복사</button></div>
+    </li>
+    <li>
+      <h3>흰 막대 숨기기</h3>
+      <div class="cmd"><code>adb shell settings put system hide_ime_caption_bar 1</code><button type="button">복사</button></div>
+    </li>
+    <li>
+      <h3>결과 확인</h3>
+      <p>아래 명령이 <code>1</code>을 출력하는지 보고, 아무 입력창이나 눌러 막대가 사라졌는지 확인한다. 재부팅은 필요 없다.</p>
+      <div class="cmd"><code>adb shell settings get system hide_ime_caption_bar</code><button type="button">복사</button></div>
+    </li>
+    <li>
+      <h3>Gless 표시줄도 없애기 (선택)</h3>
+      <p>Gless 설정 화면을 아래로 내려 <b>하단 인디케이터 표시</b>를 끈다. 대신 한/영과 Shift 상태를 화면에서 볼 수 없다.</p>
+    </li>
+  </ol>
+
+  <h2>되돌리기</h2>
+  <p>설정값을 지우면 기본 상태로 돌아가 흰 막대가 다시 나온다.</p>
+  <div class="cmd"><code>adb shell settings delete system hide_ime_caption_bar</code><button type="button">복사</button></div>
+
+  <h2>알아둘 점</h2>
+  <ul>
+    <li>키보드 닫기(∨)와 키보드 전환 버튼도 함께 사라진다. 키보드는 설정 앱이나 Gless의 <b>키보드 설정 및 전환</b>에서 바꾼다.</li>
+    <li>재부팅해도 설정이 유지된다(실기기에서 확인).</li>
+    <li>공장초기화하면 설정이 사라진다. 펌웨어 업데이트 뒤 막대가 다시 보이면 숨기기 명령을 한 번 더 실행한다.</li>
+    <li>제조사 전용 설정이므로 다른 회사 휴대폰에서는 효과가 없을 수 있다.</li>
+    <li>작업이 끝나면 USB 디버깅은 꺼두는 편이 안전하다.</li>
+  </ul>
+
+  <h2>효과가 없었던 방법</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">시도</th><th scope="col">결과</th></tr></thead>
+    <tbody>
+      <tr><td>Gless 하단 인디케이터 끄기</td><td>표시줄만 사라지고 흰 막대는 남음</td></tr>
+      <tr><td>다크 모드 켜기</td><td>막대 색이 그대로 흰색</td></tr>
+      <tr><td>시스템 속성 <code>persist.sys.ime.can_render_gestural_nav_buttons</code> 변경</td><td>adb 권한으로는 변경 거부</td></tr>
+      <tr><td>Gless 앱의 <code>ENFORCE_EDGE_TO_EDGE</code> 해제</td><td>일반 사용자용 펌웨어에서는 변경 거부</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>기술 근거</h2>
+  <p>펌웨어의 <code>framework.jar</code>에 있는 제조사 클래스 <code>com.agui.ext.navigation.AguiNavigationUtils</code>가 <code>Settings.System</code>의 <code>hide_ime_caption_bar</code> 값을 읽는다. 기본값은 0이고 1이면 숨김이다. 적용 후 <code>dumpsys input_method</code>의 <code>mImeDrawsImeNavBar</code>가 <code>true</code>에서 <code>false</code>로 바뀐 것을 확인했다.</p>
+</main>
+
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      var code = button.previousElementSibling;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = '복사됨';
+      } catch (e) {
+        getSelection().selectAllChildren(code);
+        button.textContent = '선택됨';
+      }
+      setTimeout(function () { button.textContent = '복사'; }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
