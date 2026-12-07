@@ -14,6 +14,6 @@ adb shell settings delete system hide_ime_caption_bar
 
 ## 자세한 안내
 
-원인, 설정별 화면 모습, adb 준비부터 확인까지의 순서, 주의할 점은 **[titan2-ime-white-bar.html](titan2-ime-white-bar.html)** 에 정리돼 있다.
+원인, 설정별 화면 모습, adb 준비부터 확인까지의 순서, 주의할 점은 **[안내 페이지](https://gloriouslegacy.github.io/titan2eliteImeWhiteBar/titan2-ime-white-bar.html)** 에 정리돼 있다.
 
-GitHub에서는 HTML이 소스 코드로 보이므로, 파일을 내려받아 브라우저로 연다.
+원본 파일: [titan2-ime-white-bar.html](https://github.com/gloriouslegacy/titan2eliteImeWhiteBar/blob/main/titan2-ime-white-bar.html)
