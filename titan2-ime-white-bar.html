@@ -171,6 +171,13 @@
   <p>설정값을 지우면 기본 상태로 돌아가 흰 막대가 다시 나온다.</p>
   <div class="cmd"><code>adb shell settings delete system hide_ime_caption_bar</code><button type="button">복사</button></div>
 
+  <h2>Android 17에서 SYM 특수문자 터치가 안 될 때</h2>
+  <p>Android 17 펌웨어(빌드 Titan 2 Elite_EEA_V02.00.09)에서 흰 막대를 숨기면 Gless의 SYM 특수문자 창이 보이기만 하고 터치되지 않는다. 아래 둘 중 하나를 고른 뒤, 키보드를 다른 것으로 바꿨다가 Gless로 돌아온다. 2026-12-08 실기기에서 확인했다.</p>
+  <p><b>막대를 숨긴 채 쓰기</b>: 키보드 전환 창에 있는 <b>터치 키보드 사용</b>을 켜는 명령이다. Kika 같은 다른 키보드로 바꾸면 화면 키보드가 뜰 수 있다.</p>
+  <div class="cmd"><code>adb shell settings put secure show_ime_with_hard_keyboard 1</code><button type="button">복사</button></div>
+  <p><b>막대를 다시 표시하기</b>: 막대가 보이면 터치가 된다.</p>
+  <div class="cmd"><code>adb shell settings delete system hide_ime_caption_bar</code><button type="button">복사</button></div>
+
   <h2>알아둘 점</h2>
   <ul>
     <li>키보드 닫기(∨)와 키보드 전환 버튼도 함께 사라진다. 키보드는 설정 앱이나 Gless의 <b>키보드 설정 및 전환</b>에서 바꾼다.</li>
@@ -193,6 +200,7 @@
 
   <h2>기술 근거</h2>
   <p>펌웨어의 <code>framework.jar</code>에 있는 제조사 클래스 <code>com.agui.ext.navigation.AguiNavigationUtils</code>가 <code>Settings.System</code>의 <code>hide_ime_caption_bar</code> 값을 읽는다. 기본값은 0이고 1이면 숨김이다. 적용 후 <code>dumpsys input_method</code>의 <code>mImeDrawsImeNavBar</code>가 <code>true</code>에서 <code>false</code>로 바뀐 것을 확인했다.</p>
+  <p>V02.00.09의 <code>InputMethodService</code>에는 V02.00.06에 없던 제조사 메서드 <code>aguiSuppressSoftInputWindow</code>가 들어 있다. 물리 키보드가 있고 <code>show_ime_with_hard_keyboard</code>가 0이면 키보드 창의 터치 영역을 비운다. 흰 막대가 표시될 때는 막대 처리 코드가 터치 영역을 다시 채우므로 증상이 드러나지 않는다.</p>
 </main>
 
 <script>
