@@ -16,7 +16,7 @@ adb shell settings delete system hide_ime_caption_bar
 
 Android 17 펌웨어(V02.00.09)에서 흰 막대를 숨기면 Gless의 SYM 특수문자 창이 터치되지 않는다. 둘 중 하나를 고른 뒤 키보드를 다른 것으로 바꿨다가 돌아온다.
 
-- 막대를 숨긴 채 쓰기: **터치 키보드 사용**을 켠다. Kika 같은 다른 키보드로 바꾸면 화면 키보드가 뜰 수 있다.
+- 막대를 숨긴 채 쓰기: **터치 키보드 사용**을 켠다. 앱 화면이 키보드 창 높이만큼 줄어, SYM 창을 열면 입력창이 위로 올라올 수 있다. Kika 같은 다른 키보드로 바꾸면 화면 키보드가 뜰 수 있다.
 
   ```sh
   adb shell settings put secure show_ime_with_hard_keyboard 1
